@@ -1,47 +1,130 @@
-# Football News App (Final Flutter Project)
+# ⚽ Football News App  
+### Flutter Final Project · BLoC · Retrofit · Localization · SharedPreferences
 
-## 1. Topic
-Mobile application: **Football Sports News App** — новости, статьи и посты про футбол.
+---
 
-## 2. Technologies & Course Topics Used
+## Overview
 
-- **Flutter Basics & Widgets** (Introduction, Lecture 2–5, 7):
-  - MaterialApp, Scaffold, AppBar, ListView, Card, Form, TextFormField, Navigator.
-- **State Management — BLoC** (Lecture 9):
-  - `flutter_bloc`, разделение на `Event`, `State`, `Bloc`.
-  - `AuthBloc` для авторизации, `NewsBloc` для загрузки новостей.
-- **HTTP, JSON, Retrofit, Dio** (Lecture 9–10):
-  - `Dio` + `Retrofit` + `json_serializable` для работы с API:
-    - `https://jsonplaceholder.typicode.com/posts`
-- **Animation Page**:
-  - Анимация футбольного мяча и текста с помощью `flutter_animate`.
-- **Firebase**:
-  - Подключён `firebase_core` и `Firebase.initializeApp()` в `main.dart`.
-- **SharedPreferences**:
-  - Сохранение флага `isLoggedIn` после успешной авторизации.
-- **Constants & Packages** (Lecture 8):
-  - Папка `constants/` (`app_colors.dart`, `app_strings.dart`).
-- **Localization (kk/ru)**:
-  - Использован пакет `easy_localization`, настроены `kk.json` и `ru.json`.
+**Football News App** — это мобильное приложение на Flutter, разработанное в рамках курса по мобильной разработке.  
+Основная идея — получать футбольные новости через API, просматривать посты, а также сохранять историю открытых новостей.  
+Приложение использует:
+- управление состоянием через **BLoC**  
+- сетевые запросы через **Dio + Retrofit**  
+- локальное хранение данных через **SharedPreferences**  
+- многоязычность через **easy_localization**  
+- анимации через **flutter_animate**
 
-## 3. App Structure
+---
 
-- **Authentication Screen** (Login):
-  - Ввод email и password.
-  - Валидация форм.
-  - Логика авторизации через `AuthBloc`.
-- **News Screen**:
-  - Список постов (новостей) из API.
-  - Каждый пост отображается как футбольная новость.
-- **Post Detail Screen**:
-  - Отдельный экран с полным текстом выбранного поста.
-- **Animation Screen**:
-  - Демонстрация простых анимаций, связанных с футболом.
+## Features
 
-## 4. How to Run
+### **1. Football News**
+- Загрузка новостей из API (JSONPlaceholder)
+- Список новостей с анимациями появления
+- Переход к экрану одного поста
 
-```bash
-flutter pub get
-flutter pub run build_runner build --delete-conflicting-outputs
-flutter run
+###  **2. Post Detail**
+- Просмотр выбранного поста  
+- Плавная анимация показа контента  
+- Автор поста  
+- Автоматическое сохранение поста в историю  
+
+###  **3. History (История просмотров)**
+- Отдельный экран с историей последних открытых постов  
+- Pull-to-refresh
+- Ограничение — последние 10 постов
+- Кнопка “Очистить историю”
+- Хранение в SharedPreferences в формате JSON
+
+### **4. Animation Screen**
+- Демонстрация анимаций с использованием `flutter_animate`
+- Круговое движение “футбольного мяча”
+- Плавный fade-in текста
+
+### **5. Multilingual Support (3 языка)**
+Полная локализация интерфейса:
+- 🇰🇿 **Қазақша (kk)**  
+- 🇷🇺 **Русский (ru)**  
+- 🇬🇧 **English (en)**
+
+Переключение языка выполняется:
+- мгновенно  
+- на любом экране  
+- через кнопку 🌐 в AppBar  
+
+Файлы локализации:  
+assets/translations/en.json
+assets/translations/ru.json
+assets/translations/kk.json
+
+
+## 🔐 **6. Login Screen (Авторизация)**
+Авторизация реализована локально (без сервера).  
+
+**Валидация пароля:**
+- минимум **8 символов**  
+- минимум **1 цифра или спецсимвол**  
+- локализованные сообщения об ошибках  
+- сохранение `isLoggedIn = true` через SharedPreferences  
+
+После успешного входа → открывается экран новостей.
+
+---
+
+## App Structure
+
+lib/
+│
+├── app.dart # MaterialApp + маршруты + локализация
+├── main.dart # EasyLocalization + Firebase init + BLoC providers
+│
+├── bloc/
+│ ├── auth/ # AuthBloc, события, состояния
+│ └── news/ # NewsBloc, события, состояния
+│
+├── data/
+│ ├── models/ # Post model
+│ └── network/ # API Client (Retrofit)
+│
+├── ui/
+│ ├── screens/
+│ │ ├── login_screen.dart
+│ │ ├── news_screen.dart
+│ │ ├── post_detail_screen.dart
+│ │ ├── animation_screen.dart
+│ │ └── history_screen.dart
+│ │
+│ └── widgets/
+│ └── language_switcher.dart
+│
+└── constants/
+├── app_colors.dart
+├── text_styles_value.dart
+└── app_strings.dart
+
+📘 What I Learned
+6. Работа с состояниями во Flutter (BLoC)
+
+Подключение API через Retrofit/Dio
+
+Анимации с flutter_animate
+
+Многоязычность в приложениях (easy_localization)
+
+Работа с SharedPreferences для истории
+
+Архитектура проекта и разделение ответственности
+
+Правильная структура Flutter-приложения
+
+7.Future Improvements
+Firebase Authentication (реальный логин)
+
+Избранные посты (Favorites)
+
+Темная/светлая темы
+
+Поиск и фильтры новостей
+
+Push-уведомления
 
