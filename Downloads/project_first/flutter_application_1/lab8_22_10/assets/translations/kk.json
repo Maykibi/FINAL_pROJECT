@@ -1,0 +1,33 @@
+{
+  "app_title": "Футбол жаңалықтары",
+  "login_title": "Football News жүйесіне кіру",
+  "email": "Эл. пошта",
+  "password": "Құпия сөз",
+  "login": "Кіру",
+
+  "news": "Жаңалықтар",
+  "animation": "Анимация",
+  "history": "Тарих",
+
+  "last_opened": "Соңғы ашылған посттар",
+  "no_history": "Әзірге ашылған посттар жоқ",
+  "clear_history": "Тарихты тазалау",
+
+  "author": "Автор",
+  "post": "Пост",
+
+  "validation_email_empty": "Эл. пошта бос болмауы керек",
+  "validation_email_format": "Эл. пошта дұрыс форматта емес",
+  "validation_password_empty": "Құпия сөз бос болмауы керек",
+  "validation_password_short": "Құпия сөз кем дегенде 8 таңба болуы керек",
+  "validation_password_invalid": "Құпия сөзде кем дегенде бір сан немесе арнайы белгі болуы керек",
+
+  "loading": "Жүктелуде...",
+  "error": "Қате пайда болды",
+  "open": "Ашу",
+
+  "history_title": "Соңғы ашылған посттар",
+  "animation_title": "Футбол анимациясы",
+  "news_title": "Футбол жаңалықтары"
+
+}

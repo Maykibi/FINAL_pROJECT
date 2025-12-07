@@ -1,0 +1,33 @@
+{
+  "app_title": "Футбольные новости",
+  "login_title": "Вход в Football News",
+  "email": "Эл. почта",
+  "password": "Пароль",
+  "login": "Войти",
+
+  "news": "Новости",
+  "animation": "Анимация",
+  "history": "История",
+
+  "last_opened": "Последние открытые посты",
+  "no_history": "Вы ещё не открывали посты",
+  "clear_history": "Очистить историю",
+
+  "author": "Автор",
+  "post": "Пост",
+
+  "validation_email_empty": "Email не может быть пустым",
+  "validation_email_format": "Email должен содержать @",
+  "validation_password_empty": "Пароль не может быть пустым",
+  "validation_password_short": "Пароль должен быть не короче 8 символов",
+  "validation_password_invalid": "Добавьте хотя бы одну цифру или специальный символ",
+
+  "loading": "Загрузка...",
+  "error": "Произошла ошибка",
+  "open": "Открыть",
+
+  "history_title": "История открытых постов",
+  "animation_title": "Футбольная анимация",
+  "news_title": "Футбольные новости"
+}
+
