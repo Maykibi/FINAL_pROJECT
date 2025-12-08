@@ -33,7 +33,9 @@ class AnimationScreen extends StatelessWidget {
           'animation_title'.tr(),
           style: AppTextStyles.px12blue.copyWith(fontSize: 18),
         ),
-        actions: const [LanguageSwitcher()],
+        actions: const [
+          LanguageSwitcher(),
+        ],
       ),
       body: Center(
         child: Column(
@@ -67,9 +69,10 @@ class AnimationScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 1,
+        currentIndex: 1, // ANIMATION
         selectedItemColor: AppColors.secondary,
         unselectedItemColor: AppColors.LightGreyColor,
+        type: BottomNavigationBarType.fixed,
         items: [
           BottomNavigationBarItem(
             icon: const Icon(Icons.article),
@@ -83,14 +86,20 @@ class AnimationScreen extends StatelessWidget {
             icon: const Icon(Icons.history),
             label: 'history'.tr(),
           ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.settings),
+            label: 'options'.tr(),
+          ),
         ],
         onTap: (index) {
           if (index == 0) {
             Navigator.pushReplacementNamed(context, '/news');
           } else if (index == 1) {
-            // уже тут
+            // уже здесь
           } else if (index == 2) {
             Navigator.pushReplacementNamed(context, '/history');
+          } else if (index == 3) {
+            Navigator.pushReplacementNamed(context, '/options');
           }
         },
       ),

@@ -35,7 +35,9 @@ class _NewsScreenState extends State<NewsScreen> {
           'news_title'.tr(),
           style: AppTextStyles.px12blue.copyWith(fontSize: 18),
         ),
-        actions: const [LanguageSwitcher()],
+        actions: const [
+          LanguageSwitcher(),
+        ],
       ),
       body: BlocBuilder<NewsBloc, NewsState>(
         builder: (context, state) {
@@ -62,9 +64,10 @@ class _NewsScreenState extends State<NewsScreen> {
         },
       ),
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 0,
+        currentIndex: 0, // NEWS
         selectedItemColor: AppColors.secondary,
         unselectedItemColor: AppColors.LightGreyColor,
+        type: BottomNavigationBarType.fixed,
         items: [
           BottomNavigationBarItem(
             icon: const Icon(Icons.article),
@@ -78,6 +81,10 @@ class _NewsScreenState extends State<NewsScreen> {
             icon: const Icon(Icons.history),
             label: 'history'.tr(),
           ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.settings),
+            label: 'options'.tr(),
+          ),
         ],
         onTap: (index) {
           if (index == 0) {
@@ -86,6 +93,8 @@ class _NewsScreenState extends State<NewsScreen> {
             Navigator.pushReplacementNamed(context, '/animation');
           } else if (index == 2) {
             Navigator.pushReplacementNamed(context, '/history');
+          } else if (index == 3) {
+            Navigator.pushReplacementNamed(context, '/options');
           }
         },
       ),

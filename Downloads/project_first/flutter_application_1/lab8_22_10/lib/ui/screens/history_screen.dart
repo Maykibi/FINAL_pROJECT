@@ -80,9 +80,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
       ),
       body: _buildBody(),
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 2,
+        currentIndex: 2, // HISTORY
         selectedItemColor: AppColors.secondary,
         unselectedItemColor: AppColors.LightGreyColor,
+        type: BottomNavigationBarType.fixed,
         items: [
           BottomNavigationBarItem(
             icon: const Icon(Icons.article),
@@ -96,6 +97,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
             icon: const Icon(Icons.history),
             label: 'history'.tr(),
           ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.settings),
+            label: 'options'.tr(),
+          ),
         ],
         onTap: (index) {
           if (index == 0) {
@@ -104,6 +109,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
             Navigator.pushReplacementNamed(context, '/animation');
           } else if (index == 2) {
             // уже тут
+          } else if (index == 3) {
+            Navigator.pushReplacementNamed(context, '/options');
           }
         },
       ),

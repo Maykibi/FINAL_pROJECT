@@ -9,6 +9,7 @@ import 'ui/screens/news_screen.dart';
 import 'ui/screens/post_detail_screen.dart';
 import 'ui/screens/animation_screen.dart';
 import 'ui/screens/history_screen.dart';
+import 'ui/screens/options_screen.dart';
 
 class FootballNewsApp extends StatelessWidget {
   final bool isLoggedIn;
@@ -23,7 +24,7 @@ class FootballNewsApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
-      /// !!! КРИТИЧЕСКОЕ МЕСТО ДЛЯ ПЕРЕВОДА !!!
+      // Важно для easy_localization
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
@@ -42,6 +43,7 @@ class FootballNewsApp extends StatelessWidget {
         '/news': (_) => const NewsScreen(),
         '/animation': (_) => const AnimationScreen(),
         '/history': (_) => const HistoryScreen(),
+        '/options': (_) => const OptionsScreen(),
       },
 
       onGenerateRoute: (settings) {
@@ -56,3 +58,5 @@ class FootballNewsApp extends StatelessWidget {
     );
   }
 }
+
+

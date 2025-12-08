@@ -108,7 +108,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     key: _formKey,
                     child: Column(
                       children: [
-                        // Email
                         TextFormField(
                           controller: _emailController,
                           decoration: InputDecoration(
@@ -119,8 +118,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           validator: _validateEmail,
                         ),
                         const SizedBox(height: 16),
-
-                        // Password
                         TextFormField(
                           controller: _passwordController,
                           obscureText: true,
@@ -134,7 +131,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           validator: _validatePassword,
                         ),
                         const SizedBox(height: 24),
-
                         BlocBuilder<AuthBloc, AuthState>(
                           builder: (context, state) {
                             if (state is AuthLoading) {
@@ -155,7 +151,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         )
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
             ),

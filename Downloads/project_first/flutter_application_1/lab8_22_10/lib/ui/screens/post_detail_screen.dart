@@ -13,6 +13,7 @@ import '../../bloc/news/news_bloc.dart';
 import '../../bloc/news/news_event.dart';
 import '../../bloc/news/news_state.dart';
 import '../../data/models/post.dart';
+import '../widgets/settings_button.dart';
 
 class PostDetailScreen extends StatefulWidget {
   final int postId;
@@ -45,9 +46,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       }
     }
 
-    // удаляем дубликаты по id
     list.removeWhere((e) => e['id'] == post.id);
-
     list.insert(0, post.toJson());
 
     if (list.length > 10) {
@@ -80,6 +79,9 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
             '${"post".tr()} #${widget.postId}',
             style: AppTextStyles.px12blue.copyWith(fontSize: 18),
           ),
+          actions: const [
+            SettingsButton(),
+          ],
         ),
         body: BlocBuilder<NewsBloc, NewsState>(
           builder: (context, state) {

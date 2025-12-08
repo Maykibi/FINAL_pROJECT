@@ -30,5 +30,6 @@
   "animation_title": "Football animation",
   "news_title": "Football news",
 
-  "helper_password": "Min 8 chars, with digit or special symbol"
+  "helper_password": "Min 8 chars, with digit or special symbol",  
+  "options": "Options"
 }
